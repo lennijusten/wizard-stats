@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Raw uploads (keep data/raw which is cleaned)
+*.zip
+drive-download-*/
+
+# Temporary xlsx files in root (not data/raw/)
+/*.xlsx
+
+# Private analysis
+player_strategy_recommendations.txt
