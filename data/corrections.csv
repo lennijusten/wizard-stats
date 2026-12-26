@@ -1,0 +1,14 @@
+game_id,round,player,field,raw,corrected,source,reason
+game_0,5,Lenni,score,80,50,inferred,one change that fixes rounds 5 and 6 (Lenni: +0 is impossible with a bid of 3)
+game_0,11,Dad,score,130,180,inferred,one change that fixes rounds 11 and 12 (Dad: +20 is impossible with a bid of 5)
+game_2,8,Dad,bid,2,3,inferred,"only single-cell change that fixes the round (Dad: +50 is impossible with a bid of 2; bids add up to 8, which the house rule forbids)"
+game_2,10,Lenni,score,90,190,inferred,one change that fixes rounds 10 and 11 (tricks cannot add up to 10)
+game_3,6,Lenni,score,160,100,inferred,only single-cell change that fixes the round (Lenni: +50 is impossible with a bid of 2)
+game_7,1,Dad,bid,6,0,inferred,only single-cell change that fixes the round (Dad: -10 is impossible with a bid of 6)
+game_7,2,Dad,score,30,10,inferred,one change that fixes rounds 2 and 3 (Dad: +40 is impossible with a bid of 0)
+game_8,10,Lenni,score,90,190,inferred,one change that fixes rounds 10 and 11 (tricks cannot add up to 10)
+game_9,8,Michel,bid,0,1,inferred,"only single-cell change that fixes the round (tricks cannot add up to 8; bids add up to 8, which the house rule forbids)"
+game_9,11,Nils,score,200,280,inferred,one change that fixes rounds 11 and 12 (tricks cannot add up to 11)
+game_10,2,Lenni,bid,1,0,inferred,only single-cell change that fixes the round (tricks cannot add up to 2)
+game_20,10,Mom,score,200,190,inferred,only single-cell change that fixes the round (Mom: +30 is impossible with a bid of 0)
+game_24,5,Lenni,score,-10,0,inferred,one change that fixes rounds 5 and 6 (tricks cannot add up to 5)

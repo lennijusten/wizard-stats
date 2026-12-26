@@ -16,7 +16,7 @@ def load_data():
     """Load all processed data."""
     base = Path('data/processed')
     data = {
-        'rounds': pd.read_csv(base / 'all_rounds.csv'),
+        'rounds': pd.read_csv(base / 'all_rounds.csv').query('reliable'),
         'players': pd.read_csv(base / 'player_stats.csv'),
         'calibration': pd.read_csv(base / 'calibration_stats.csv'),
         'strategy': pd.read_csv(base / 'strategy_stats.csv'),
@@ -221,8 +221,9 @@ def plot_underbid_pattern(data, ax):
     # Add annotations
     for i, (_, row) in enumerate(merged.iterrows()):
         label = f"{row['bias']:+.2f}"
-        x_pos = row['bias'] - 0.05 if row['bias'] < 0 else row['bias'] + 0.02
-        ax.annotate(label, (x_pos, i), va='center', fontsize=8)
+        left = row['bias'] < 0
+        ax.annotate(label, (row['bias'], i), xytext=(-4 if left else 4, 0), textcoords='offset points',
+                    ha='right' if left else 'left', va='center', fontsize=8)
 
 
 def plot_head_to_head_heatmap(data, ax):

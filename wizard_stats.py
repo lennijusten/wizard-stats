@@ -48,18 +48,11 @@ def normalize_player_name(name: str) -> str:
     return PLAYER_ALIASES.get(name, name)
 
 
-def load_games(raw_dir: str = "data/raw") -> dict[str, pd.DataFrame]:
-    """Load all game xlsx files from the raw data directory."""
-    games = {}
-    for fname in sorted(os.listdir(raw_dir)):
-        if fname.endswith('.xlsx'):
-            path = os.path.join(raw_dir, fname)
-            xlsx = pd.ExcelFile(path)
-            # Use first sheet
-            df = pd.read_excel(xlsx, sheet_name=0)
-            game_id = fname.replace('.xlsx', '')
-            games[game_id] = df
-    return games
+def load_games(clean_dir: str = "data/clean") -> dict[str, pd.DataFrame]:
+    """Load the corrected tables written by audit.py (data/raw + data/corrections.csv)."""
+    files = [f for f in os.listdir(clean_dir) if re.fullmatch(r'game_\d+\.csv', f)]
+    files.sort(key=lambda f: int(re.search(r'\d+', f)[0]))
+    return {f[:-len('.csv')]: pd.read_csv(os.path.join(clean_dir, f)) for f in files}
 
 
 def extract_players(df: pd.DataFrame) -> list[str]:
@@ -120,8 +113,8 @@ def determine_tricks_and_success(round_score: Optional[int],
     # Bid was missed - calculate tricks from penalty
     # score = -10 * |tricks - bid|
     # |tricks - bid| = -score / 10
-    if round_score > 0:
-        # Positive score but not the expected "made bid" score is unusual
+    if round_score >= 0:
+        # Zero or a positive score but not the expected "made bid" score is unusual
         # This might indicate data issues
         return None, None
 
@@ -204,81 +197,37 @@ def refine_tricks_taken(results: list[RoundResult]) -> tuple[list[RoundResult], 
     }
 
     for (game_id, round_num), round_results in rounds.items():
-        total_tricks = round_num
-
-        # First pass: identify known tricks (from made bids)
-        known_tricks = 0
-        unknown_players = []
+        missed, readable = [], True
         for r in round_results:
             if r.made_bid and r.bid is not None:
                 r.tricks_taken = r.bid
-                r.tricks_certain = True
-                known_tricks += r.bid
-                solution_stats['made_bid'] += 1
-            elif r.made_bid is False and r.round_score is not None and r.bid is not None:
-                unknown_players.append(r)
-
-        remaining_tricks = total_tricks - known_tricks
-
-        if len(unknown_players) == 0:
-            continue
-        elif len(unknown_players) == 1:
-            # Only one unknown - must have taken all remaining
-            unknown_players[0].tricks_taken = remaining_tricks
-            unknown_players[0].tricks_certain = True
-            solution_stats['certain'] += 1
-        else:
-            # Multiple unknowns - solve system of equations
-            # For each player: tricks ∈ {bid - diff, bid + diff}
-            # Constraint: sum(tricks) = remaining_tricks
-
-            # Build possible values for each unknown player
-            possibilities = []
-            for r in unknown_players:
-                diff = -r.round_score // 10
-                options = set()
-                opt1 = r.bid + diff  # took more than bid
-                opt2 = r.bid - diff  # took fewer than bid
-
-                # Filter by basic constraints
-                if 0 <= opt1 <= total_tricks:
-                    options.add(opt1)
-                if 0 <= opt2 <= total_tricks:
-                    options.add(opt2)
-
-                possibilities.append((r, list(options)))
-
-            # Find all valid combinations
-            valid_solutions = []
-            option_lists = [opts for _, opts in possibilities]
-
-            if all(len(opts) > 0 for opts in option_lists):
-                for combo in product(*option_lists):
-                    if sum(combo) == remaining_tricks:
-                        valid_solutions.append(combo)
-
-            if len(valid_solutions) == 1:
-                # Unique solution!
-                for i, (r, _) in enumerate(possibilities):
-                    r.tricks_taken = valid_solutions[0][i]
-                    r.tricks_certain = True
-                solution_stats['certain'] += len(unknown_players)
-            elif len(valid_solutions) > 1:
-                # Multiple solutions - mark as ambiguous
-                # Still assign a value (first solution) but mark uncertain
-                for i, (r, _) in enumerate(possibilities):
-                    r.tricks_taken = valid_solutions[0][i]
-                    r.tricks_certain = False
-                solution_stats['ambiguous'] += len(unknown_players)
+            elif r.made_bid is False:
+                missed.append(r)
             else:
-                # No valid solution - data inconsistency
-                for r, opts in possibilities:
-                    if len(opts) == 1:
-                        r.tricks_taken = opts[0]
-                    elif len(opts) > 1:
-                        r.tricks_taken = opts[0]  # arbitrary
-                    r.tricks_certain = False
-                solution_stats['no_solution'] += len(unknown_players)
+                readable = False  # score or bid missing, or they contradict
+
+        # A missed bid is off by a known amount, but over or under is unknown.
+        # Keep the combinations where all tricks add up to the round number.
+        remaining = round_num - sum(r.bid for r in round_results if r.made_bid)
+        choices = []
+        for r in missed:
+            diff = -r.round_score // 10
+            choices.append([t for t in (r.bid - diff, r.bid + diff) if 0 <= t <= round_num])
+        solutions = [c for c in product(*choices) if sum(c) == remaining] if readable else []
+
+        # Certain only if the whole round is settled. Marking just the made bids
+        # of an ambiguous round would make everyone look better than they are.
+        settled = len(solutions) == 1
+        for r in round_results:
+            r.tricks_certain = settled
+            if not settled:
+                solution_stats['ambiguous' if solutions else 'no_solution'] += 1
+            elif r.made_bid:
+                solution_stats['made_bid'] += 1
+        for k, r in enumerate(missed):
+            values = {c[k] for c in solutions}
+            r.tricks_taken = values.pop() if len(values) == 1 else None
+            solution_stats['certain'] += settled
 
     return results, solution_stats
 
@@ -301,14 +250,19 @@ def build_dataframe(results: list[RoundResult]) -> pd.DataFrame:
     return pd.DataFrame(data)
 
 
-def player_statistics(df: pd.DataFrame) -> pd.DataFrame:
-    """Calculate per-player statistics across all games."""
+def player_statistics(df: pd.DataFrame, finished: pd.DataFrame) -> pd.DataFrame:
+    """Calculate per-player statistics.
+
+    df: rounds from every reliable game (bidding stats)
+    finished: the subset from games played to the last round (wins, final scores)
+    """
     stats = []
 
     for player in df['player'].unique():
         player_df = df[df['player'] == player]
 
-        games_played = player_df['game_id'].nunique()
+        player_finished = finished[finished['player'] == player]
+        games_played = player_finished['game_id'].nunique()
         rounds_played = len(player_df[player_df['bid'].notna()])
 
         # Bid success rate
@@ -333,8 +287,8 @@ def player_statistics(df: pd.DataFrame) -> pd.DataFrame:
 
         # Final scores per game
         final_scores = []
-        for game_id in player_df['game_id'].unique():
-            game_df = player_df[player_df['game_id'] == game_id]
+        for game_id in player_finished['game_id'].unique():
+            game_df = player_finished[player_finished['game_id'] == game_id]
             final_score = game_df['cumulative_score'].iloc[-1]
             if pd.notna(final_score):
                 final_scores.append(final_score)
@@ -343,8 +297,8 @@ def player_statistics(df: pd.DataFrame) -> pd.DataFrame:
 
         # Wins (highest final score in game)
         wins = 0
-        for game_id in player_df['game_id'].unique():
-            game_final = df[df['game_id'] == game_id].groupby('player')['cumulative_score'].last()
+        for game_id in player_finished['game_id'].unique():
+            game_final = finished[finished['game_id'] == game_id].groupby('player')['cumulative_score'].last()
             if player in game_final.index and game_final[player] == game_final.max():
                 wins += 1
 
@@ -365,8 +319,8 @@ def player_statistics(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(stats).sort_values('avg_final_score', ascending=False)
 
 
-def game_statistics(df: pd.DataFrame) -> pd.DataFrame:
-    """Calculate per-game statistics."""
+def game_statistics(df: pd.DataFrame, info: pd.DataFrame) -> pd.DataFrame:
+    """Calculate per-game statistics. info is data/games.csv indexed by game_id."""
     stats = []
 
     for game_id in df['game_id'].unique():
@@ -378,8 +332,9 @@ def game_statistics(df: pd.DataFrame) -> pd.DataFrame:
 
         # Final standings
         final_scores = game_df.groupby('player')['cumulative_score'].last().sort_values(ascending=False)
-        winner = final_scores.index[0]
         winning_score = final_scores.iloc[0]
+        # Shared wins list every tied player
+        winner = ' & '.join(sorted(final_scores[final_scores == winning_score].index))
 
         # Bid statistics
         total_bids = game_df['bid'].sum()
@@ -394,8 +349,10 @@ def game_statistics(df: pd.DataFrame) -> pd.DataFrame:
             'players': ', '.join(players),
             'num_players': num_players,
             'num_rounds': num_rounds,
-            'winner': winner,
-            'winning_score': winning_score,
+            'finished': info.loc[game_id, 'complete'] == 'yes',
+            'reliable': info.loc[game_id, 'rounds_reliable'] == 'yes',
+            'leader': winner,  # the winner, if finished and reliable
+            'leading_score': winning_score,
             'total_tricks_available': total_tricks,
             'bid_success_rate': game_bid_success
         })
@@ -448,6 +405,11 @@ def calibration_statistics(df: pd.DataFrame, certain_only: bool = True) -> pd.Da
         df: DataFrame with round data
         certain_only: If True, only use rounds where tricks_taken is unambiguous
     """
+    # Size of every miss is known from the penalty, even when over/under is not
+    readable = df[df['made_bid'].notna()]
+    miss_size = (-readable['round_score'] / 10).where(readable['made_bid'] == False, 0)
+    mae_by_player = miss_size.groupby(readable['player']).mean()
+
     # Filter to rows where we have both bid and tricks_taken
     cal_df = df[df['tricks_taken'].notna() & df['bid'].notna()].copy()
 
@@ -470,7 +432,7 @@ def calibration_statistics(df: pd.DataFrame, certain_only: bool = True) -> pd.Da
         if n == 0:
             continue
 
-        mae = pdata['abs_error'].mean()
+        mae = mae_by_player[player]
         bias = pdata['bid_error'].mean()
         std = pdata['bid_error'].std() if n > 1 else 0.0
         success_rate = pdata['made_bid'].mean() if pdata['made_bid'].notna().any() else None
@@ -549,6 +511,7 @@ def bid_expected_value(df: pd.DataFrame) -> pd.DataFrame:
     stats = []
     for bid in range(0, 8):
         bdata = ev_df[ev_df['bid'] == bid]
+        bdata = bdata[bdata['made_bid'].notna()]
         if len(bdata) >= 5:
             success_val = 20 + 10 * bid
             success_rate = bdata['made_bid'].mean() if bdata['made_bid'].notna().any() else 0
@@ -618,6 +581,7 @@ def head_to_head_statistics(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFram
                 continue
 
             p1_wins = 0
+            p2_wins = 0  # counted separately: tied games are a win for neither
             p1_round_wins = 0
             p2_round_wins = 0
 
@@ -626,6 +590,8 @@ def head_to_head_statistics(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFram
                 if p1 in g_ranks.index and p2 in g_ranks.index:
                     if g_ranks[p1] < g_ranks[p2]:  # lower rank = better
                         p1_wins += 1
+                    elif g_ranks[p1] > g_ranks[p2]:
+                        p2_wins += 1
 
                 # Round-by-round comparison
                 g_rounds = df[df['game_id'] == game]
@@ -648,11 +614,11 @@ def head_to_head_statistics(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFram
                     'player2': p2,
                     'games_together': len(common_games),
                     'p1_game_wins': p1_wins,
-                    'p2_game_wins': len(common_games) - p1_wins,
+                    'p2_game_wins': p2_wins,
                     'p1_round_wins': p1_round_wins,
                     'p2_round_wins': p2_round_wins,
                     'p1_win_rate': win_rate,
-                    'p2_win_rate': 1 - win_rate
+                    'p2_win_rate': p2_wins / len(common_games)
                 })
 
     return h2h_matrix, h2h_games, pd.DataFrame(h2h_details)
@@ -870,7 +836,9 @@ def print_summary(df: pd.DataFrame, player_stats: pd.DataFrame,
         print(f"\n{row['game_id']}:")
         print(f"  Players: {row['players']}")
         print(f"  Rounds: {row['num_rounds']}")
-        print(f"  Winner: {row['winner']} ({row['winning_score']:.0f} points)")
+        label = 'Winner' if row['finished'] else 'Leader (unfinished)'
+        caveat = '' if row['reliable'] else ' [unreliable transcription, not counted]'
+        print(f"  {label}: {row['leader']} ({row['leading_score']:.0f} points){caveat}")
         bid_pct = f"{row['bid_success_rate']*100:.1f}%" if pd.notna(row['bid_success_rate']) else "N/A"
         print(f"  Bid Success Rate: {bid_pct}")
 
@@ -1042,16 +1010,22 @@ def main():
     print(f"  >> Uncertain: {total_uncertain} ({100*total_uncertain/(total_solved+total_uncertain):.1f}%)")
 
     print("\nBuilding analysis dataframe...")
-    df = build_dataframe(all_results)
+    every_round = build_dataframe(all_results)
+    info = pd.read_csv('data/games.csv').set_index('game_id')
+    every_round['reliable'] = every_round['game_id'].map(info['rounds_reliable'] == 'yes')
+    every_round['finished'] = every_round['game_id'].map(info['complete'] == 'yes')
+    # Unreliable transcriptions count for nothing; unfinished games count for bids only
+    df = every_round[every_round['reliable']]
+    finished = df[df['finished']]
 
     print("\nCalculating statistics...")
-    player_stats = player_statistics(df)
-    game_stats = game_statistics(df)
+    player_stats = player_statistics(df, finished)
+    game_stats = game_statistics(every_round, info)
     round_stats = round_analysis(df)
     cal_stats = calibration_statistics(df)
     strat_stats = strategy_statistics(df)
     ev_stats = bid_expected_value(df)
-    h2h_matrix, h2h_games, h2h_details = head_to_head_statistics(df)
+    h2h_matrix, h2h_games, h2h_details = head_to_head_statistics(finished)
     nemesis_stats = nemesis_analysis(h2h_matrix)
 
     # Print summary
@@ -1060,7 +1034,7 @@ def main():
 
     # Save cleaned data
     os.makedirs('data/processed', exist_ok=True)
-    df.to_csv('data/processed/all_rounds.csv', index=False)
+    every_round.to_csv('data/processed/all_rounds.csv', index=False)
     player_stats.to_csv('data/processed/player_stats.csv', index=False)
     game_stats.to_csv('data/processed/game_stats.csv', index=False)
     round_stats.to_csv('data/processed/round_stats.csv', index=False)

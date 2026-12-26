@@ -1,0 +1,26 @@
+game_id,played,num_players,rounds_recorded,rounds_expected,complete,rounds_reliable,photo,source,notes
+game_0,,4,15,15,yes,yes,,"Wizard Games folder: Dad, Nils, Lenni, Mom",
+game_1,,4,15,15,yes,yes,,"Wizard Games folder: Michel, Lenni, Nils, Dad",
+game_2,,3,18,20,no,yes,,"Wizard Games folder: Lenni, Mom, Dad",Sheet stops 2 rounds early
+game_3,,5,12,12,yes,yes,,"Wizard Games folder: Nils, Lenni, Mom, Michel, Dad",
+game_4,,4,15,15,yes,yes,,"Wizard Games folder: Lenni, Dad, Mom, Michel",
+game_5,,6,10,10,yes,yes,,"Wizard Games folder: R+M, Bennett, Anders, Maci, Vin, and Michel",R+M played as a pair. Final scores missing for Maci and Vin
+game_6,,4,11,15,no,no,,"Wizard Games folder: Nils, Manfred, Ralph, and Lenni","Sheet stops 4 rounds early. Not one -10 in the game and most rounds break the rules, so the round data looks invented by the AI that read the photo"
+game_7,,5,12,12,yes,yes,,"Wizard Games folder: Nils, Lenni, Mom, Manfred, Michel",
+game_8,,3,20,20,yes,yes,,"Wizard Games folder: Lenn, Mom, Dad",
+game_9,,5,12,12,yes,yes,,"Wizard Games folder: Dagmar, Manfred, Nils, Michel, Lenni",
+game_10,,4,15,15,yes,yes,,"Wizard Games folder: Lenni, Dad, Mom, Nils",
+game_11,,5,12,12,yes,yes,,"Wizard Games folder: Lenni, Ethan, Mike, Adam,  Clay",
+game_12,,5,12,12,yes,no,,"Wizard Games folder: Lenni, Rolf, Nils, Manfred, Anika","Not one -10 in the game and most rounds break the rules, so the round data looks invented by the AI that read the photo. Player is Raph in the table and Rolf in the file name; counted as Ralph"
+game_13,,3,20,20,yes,yes,,"Wizard Games folder: Michel, Nils, Lenni",
+game_14,,5,12,12,yes,yes,,"Wizard Games folder: Michel, Nils, Manfred, Lenni, Dagmar",
+game_15,,5,12,12,yes,yes,,"Wizard Games folder: Nils, Mom, Michel, Lenni, Dad",
+game_16,,3,20,20,yes,yes,,"Wizard Games folder: Astred, Dagmar, Manfred",
+game_17,,5,12,12,yes,yes,,"Wizard Games folder: Claudia, Dagmar, Manfred, Leanne, Nils",
+game_18,,3,20,20,yes,yes,,"Wizard Games folder: Dagmar, Manfred, Michel",
+game_19,,5,12,12,yes,yes,,"Wizard Games folder: Mom, Michel, Lenni, Dad, Nils",
+game_20,,6,10,10,yes,yes,,"Wizard Games folder: Nils, Dad, Mom, Alex, Lenni, Leanne",
+game_21,2026-12-25,6,10,10,yes,yes,data/scoresheets/game_21.jpg,Photo,Read from the photo; every round passes the audit
+game_22,,4,15,15,yes,yes,,"Wizard Games folder: Lenni, Dad, Mom, Nils",Not in the repo before December 2026
+game_23,,5,12,12,yes,yes,,"Wizard Games folder: Lenni, Dad, Mom, Michel, Nils",Not in the repo before December 2026
+game_24,,3,13,20,no,yes,,"Wizard Games folder: Lenni, Dagmar, Manfred",Sheet stops 7 rounds early. Not in the repo before December 2026
