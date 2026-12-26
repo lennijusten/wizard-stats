@@ -12,3 +12,10 @@ game_9,11,Nils,score,200,280,inferred,one change that fixes rounds 11 and 12 (tr
 game_10,2,Lenni,bid,1,0,inferred,only single-cell change that fixes the round (tricks cannot add up to 2)
 game_20,10,Mom,score,200,190,inferred,only single-cell change that fixes the round (Mom: +30 is impossible with a bid of 0)
 game_24,5,Lenni,score,-10,0,inferred,one change that fixes rounds 5 and 6 (tricks cannot add up to 5)
+game_26,6,Dad,score,20,30,scoring slip,Dad made his bid of 1 for +30 but the paper adds 20
+game_26,7,Dad,score,10,20,scoring slip,"total carries the round 6 slip, so it is 10 too low"
+game_26,8,Dad,score,60,70,scoring slip,"total carries the round 6 slip, so it is 10 too low"
+game_26,9,Dad,score,110,120,scoring slip,"total carries the round 6 slip, so it is 10 too low"
+game_26,10,Dad,score,100,110,scoring slip,"total carries the round 6 slip, so it is 10 too low"
+game_26,11,Dad,score,90,100,scoring slip,"total carries the round 6 slip, so it is 10 too low"
+game_26,12,Dad,score,70,80,scoring slip,"total carries the round 6 slip, so it is 10 too low"

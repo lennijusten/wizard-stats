@@ -1,13 +1,13 @@
-Round,Mom(Score),Mom(Bid),Dad(Score),Dad(Bid),Michel(Score),Michel(Bid)
-1,-10,0,-10,1,-10,1
-2,-20,1,10,0,10,0
-3,-30,1,-10,2,40,1
-4,-40,3,-30,2,60,0
-5,-50,2,0,1,110,3
-6,-10,2,20,1,90,1
-7,-20,1,10,4,80,3
-8,10,1,60,3,70,3
-9,-10,3,110,3,100,1
-10,-20,6,100,1,90,2
-11,40,4,90,6,130,2
-12,30,4,70,4,180,3
+Round,Mom(Score),Mom(Bid),Dad(Score),Dad(Bid),Michel(Score),Michel(Bid),Notes
+1,-10,0,-10,1,-10,1,
+2,-20,1,10,0,10,0,
+3,-30,1,-10,2,40,1,
+4,-40,3,-30,2,60,0,
+5,-50,2,0,1,110,3,
+6,-10,2,30,1,90,1,Dad score was 20 (scoring slip): Dad made his bid of 1 for +30 but the paper adds 20
+7,-20,1,20,4,80,3,"Dad score was 10 (scoring slip): total carries the round 6 slip, so it is 10 too low"
+8,10,1,70,3,70,3,"Dad score was 60 (scoring slip): total carries the round 6 slip, so it is 10 too low"
+9,-10,3,120,3,100,1,"Dad score was 110 (scoring slip): total carries the round 6 slip, so it is 10 too low"
+10,-20,6,110,1,90,2,"Dad score was 100 (scoring slip): total carries the round 6 slip, so it is 10 too low"
+11,40,4,100,6,130,2,"Dad score was 90 (scoring slip): total carries the round 6 slip, so it is 10 too low"
+12,30,4,80,4,180,3,"Dad score was 70 (scoring slip): total carries the round 6 slip, so it is 10 too low"

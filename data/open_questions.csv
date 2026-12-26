@@ -1,37 +1,36 @@
-game_id,round,problem,single_cell_fixes
-game_1,3,tricks cannot add up to 3,Michel bid round 3: 0 -> 3; Lenni bid round 3: 1 -> 0; Nils bid round 3: 1 -> 0; Nils score round 2: 50 -> 10; Dad bid round 3: 0 -> 3
-game_1,5,Nils: +20 is impossible with a bid of 1,none
-game_1,13,"Nils: +30 is impossible with a bid of 5; bids add up to 13, which the house rule forbids",none
-game_1,14,Nils: +30 is impossible with a bid of 4,none
-game_2,16,tricks cannot add up to 16,17 possible
-game_4,5,tricks cannot add up to 5,Lenni bid round 5: 2 -> 1; Michel bid round 5: 0 -> 3
-game_4,12,tricks cannot add up to 12,7 possible
-game_4,13,tricks cannot add up to 13,Lenni score round 12: 10 -> 80; Mom bid round 13: 3 -> 2; Mom bid round 13: 3 -> 6; Mom score round 12: 160 -> 100; Michel bid round 13: 4 -> 3; Michel bid round 13: 4 -> 7
-game_5,2,Maci: -30 is impossible with a bid of 1,none
-game_5,10,Maci: score or bid missing; Vin: score or bid missing,none
-game_8,6,tricks cannot add up to 6,Lenni bid round 6: 2 -> 1; Lenni score round 5: 90 -> 40; Dad bid round 6: 0 -> 3
-game_8,8,"tricks cannot add up to 8; bids add up to 8, which the house rule forbids",10 possible
-game_8,9,tricks cannot add up to 9,Dad bid round 9: 2 -> 3; Dad bid round 9: 2 -> 5
-game_10,6,tricks cannot add up to 6,Dad bid round 6: 1 -> 0; Dad bid round 6: 1 -> 4; Mom score round 6: 140 -> 90; Nils bid round 6: 1 -> 0; Nils bid round 6: 1 -> 4; Nils score round 6: 100 -> 140
-game_10,7,tricks cannot add up to 7,Dad bid round 7: 2 -> 1; Dad bid round 7: 2 -> 5; Mom bid round 7: 2 -> 1; Mom bid round 7: 2 -> 5; Mom score round 6: 140 -> 90; Nils score round 6: 100 -> 140
-game_11,7,"tricks cannot add up to 7; bids add up to 7, which the house rule forbids",7 possible
-game_11,12,Ethan: -70 is impossible with a bid of 6,Ethan bid round 12: 6 -> 10; Ethan score round 11: -40 -> -80; Ethan score round 12: -110 -> -70
-game_13,4,tricks cannot add up to 4,Michel bid round 4: 1 -> 0; Michel bid round 4: 1 -> 4; Lenni bid round 4: 2 -> 1
-game_13,15,tricks cannot add up to 15,9 possible
-game_13,17,Nils: +20 is impossible with a bid of 6,none
-game_13,18,Nils: +80 is impossible with a bid of 7,none
-game_13,19,tricks cannot add up to 19,Nils bid round 19: 7 -> 3; Nils bid round 19: 7 -> 9
-game_15,6,"tricks cannot add up to 6; bids add up to 6, which the house rule forbids",Michel bid round 6: 2 -> 1; Michel bid round 6: 2 -> 3; Michel bid round 6: 2 -> 5; Dad bid round 6: 2 -> 1; Dad bid round 6: 2 -> 3; Dad bid round 6: 2 -> 5
-game_15,9,Dad: +80 is impossible with a bid of 3,Dad score round 9: 140 -> 40; Dad score round 9: 140 -> 110
-game_15,10,tricks cannot add up to 10,Michel bid round 10: 4 -> 1; Dad bid round 10: 1 -> 8; Dad bid round 10: 1 -> 10; Dad score round 9: 140 -> 40; Dad score round 9: 140 -> 110
-game_16,8,tricks cannot add up to 8,Astrid bid round 8: 3 -> 2; Astrid bid round 8: 3 -> 6; Astrid score round 8: 150 -> 210; Mom bid round 8: 1 -> 0; Mom bid round 8: 1 -> 4
-game_17,10,Dad: +10 is impossible with a bid of 3,none
-game_18,10,Dad: +10 is impossible with a bid of 3,none
-game_19,6,Nils: +30 is impossible with a bid of 2,none
-game_19,7,tricks cannot add up to 7,Mom bid round 7: 2 -> 3; Lenni bid round 7: 2 -> 3
-game_19,8,Lenni: +70 is impossible with a bid of 3,none
-game_19,9,"tricks cannot add up to 9; bids add up to 9, which the house rule forbids",Lenni bid round 9: 2 -> 7; Lenni bid round 9: 2 -> 9
-game_22,11,tricks cannot add up to 11,Mom bid round 11: 3 -> 0; Mom bid round 11: 3 -> 2
-game_23,11,Michel: +60 is impossible with a bid of 3,none
-game_24,2,Dad: +30 is impossible with a bid of 0,none
-game_26,6,Dad: +20 is impossible with a bid of 1,none
+game_id,round,problem,single_cell_fixes,likely_scoring_slip
+game_1,3,tricks cannot add up to 3,Michel bid round 3: 0 -> 3; Lenni bid round 3: 1 -> 0; Nils bid round 3: 1 -> 0; Nils score round 2: 50 -> 10; Dad bid round 3: 0 -> 3,
+game_1,5,Nils: +20 is impossible with a bid of 1,none,Nils made 1 but was given +20 instead of +30; later totals would be 10 too low
+game_1,13,"Nils: +30 is impossible with a bid of 5; bids add up to 13, which the house rule forbids",none,
+game_1,14,Nils: +30 is impossible with a bid of 4,none,Nils made 4 but was given +30 instead of +60; later totals would be 30 too low
+game_2,16,tricks cannot add up to 16,17 possible,
+game_4,5,tricks cannot add up to 5,Lenni bid round 5: 2 -> 1; Michel bid round 5: 0 -> 3,
+game_4,12,tricks cannot add up to 12,7 possible,
+game_4,13,tricks cannot add up to 13,Lenni score round 12: 10 -> 80; Mom bid round 13: 3 -> 2; Mom bid round 13: 3 -> 6; Mom score round 12: 160 -> 100; Michel bid round 13: 4 -> 3; Michel bid round 13: 4 -> 7,
+game_5,2,Maci: -30 is impossible with a bid of 1,none,
+game_5,10,Maci: score or bid missing; Vin: score or bid missing,none,
+game_8,6,tricks cannot add up to 6,Lenni bid round 6: 2 -> 1; Lenni score round 5: 90 -> 40; Dad bid round 6: 0 -> 3,
+game_8,8,"tricks cannot add up to 8; bids add up to 8, which the house rule forbids",10 possible,
+game_8,9,tricks cannot add up to 9,Dad bid round 9: 2 -> 3; Dad bid round 9: 2 -> 5,
+game_10,6,tricks cannot add up to 6,Dad bid round 6: 1 -> 0; Dad bid round 6: 1 -> 4; Mom score round 6: 140 -> 90; Nils bid round 6: 1 -> 0; Nils bid round 6: 1 -> 4; Nils score round 6: 100 -> 140,
+game_10,7,tricks cannot add up to 7,Dad bid round 7: 2 -> 1; Dad bid round 7: 2 -> 5; Mom bid round 7: 2 -> 1; Mom bid round 7: 2 -> 5; Mom score round 6: 140 -> 90; Nils score round 6: 100 -> 140,
+game_11,7,"tricks cannot add up to 7; bids add up to 7, which the house rule forbids",7 possible,
+game_11,12,Ethan: -70 is impossible with a bid of 6,Ethan bid round 12: 6 -> 10; Ethan score round 11: -40 -> -80; Ethan score round 12: -110 -> -70,
+game_13,4,tricks cannot add up to 4,Michel bid round 4: 1 -> 0; Michel bid round 4: 1 -> 4; Lenni bid round 4: 2 -> 1,
+game_13,15,tricks cannot add up to 15,9 possible,
+game_13,17,Nils: +20 is impossible with a bid of 6,none,
+game_13,18,Nils: +80 is impossible with a bid of 7,none,Nils made 7 but was given +80 instead of +90; later totals would be 10 too low
+game_13,19,tricks cannot add up to 19,Nils bid round 19: 7 -> 3; Nils bid round 19: 7 -> 9,
+game_15,6,"tricks cannot add up to 6; bids add up to 6, which the house rule forbids",Michel bid round 6: 2 -> 1; Michel bid round 6: 2 -> 3; Michel bid round 6: 2 -> 5; Dad bid round 6: 2 -> 1; Dad bid round 6: 2 -> 3; Dad bid round 6: 2 -> 5,
+game_15,9,Dad: +80 is impossible with a bid of 3,Dad score round 9: 140 -> 40; Dad score round 9: 140 -> 110,
+game_15,10,tricks cannot add up to 10,Michel bid round 10: 4 -> 1; Dad bid round 10: 1 -> 8; Dad bid round 10: 1 -> 10; Dad score round 9: 140 -> 40; Dad score round 9: 140 -> 110,
+game_16,8,tricks cannot add up to 8,Astrid bid round 8: 3 -> 2; Astrid bid round 8: 3 -> 6; Astrid score round 8: 150 -> 210; Mom bid round 8: 1 -> 0; Mom bid round 8: 1 -> 4,
+game_17,10,Dad: +10 is impossible with a bid of 3,none,Dad made 3 but was given +10 instead of +50; later totals would be 40 too low
+game_18,10,Dad: +10 is impossible with a bid of 3,none,
+game_19,6,Nils: +30 is impossible with a bid of 2,none,Nils made 2 but was given +30 instead of +40; later totals would be 10 too low
+game_19,7,tricks cannot add up to 7,Mom bid round 7: 2 -> 3; Lenni bid round 7: 2 -> 3,
+game_19,8,Lenni: +70 is impossible with a bid of 3,none,
+game_19,9,"tricks cannot add up to 9; bids add up to 9, which the house rule forbids",Lenni bid round 9: 2 -> 7; Lenni bid round 9: 2 -> 9,
+game_22,11,tricks cannot add up to 11,Mom bid round 11: 3 -> 0; Mom bid round 11: 3 -> 2,
+game_23,11,Michel: +60 is impossible with a bid of 3,none,Michel made 3 but was given +60 instead of +50; later totals would be 10 too high
+game_24,2,Dad: +30 is impossible with a bid of 0,none,Dad made 0 but was given +30 instead of +20; later totals would be 10 too high

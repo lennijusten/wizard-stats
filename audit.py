@@ -13,8 +13,9 @@ with the original scoresheet. data/raw is never modified.
 Usage: python audit.py            rewrite data/corrections.csv (inferred rows),
                                   data/open_questions.csv and data/clean/
        python audit.py --check    only report, exit 1 if the files are stale
-Rows in corrections.csv with source "scoresheet" or "manual" are kept as is and
-applied first, so confirmed readings always win.
+Other rows in corrections.csv are kept as is and applied first, so confirmed
+fixes always win: "scoresheet" (misreading settled by the photo) and "scoring
+slip" (the paper itself has an adding mistake; later totals are fixed too).
 """
 
 import re
@@ -122,6 +123,30 @@ def candidates(game, i):
     return found
 
 
+def likely_slip(game, i):
+    """Explain round i as one adding mistake on the paper, carried through later totals.
+
+    Holds when one player scored points that do not match the bid, and having
+    made the bid is what lets the tricks add up."""
+    bad, others = [], []
+    for p, x in game.items():
+        prev, cur = 0 if i == 0 else x['score'][i - 1], x['score'][i]
+        if prev is None or cur is None or x['bid'][i] is None:
+            return ''
+        opt = tricks(cur - prev, x['bid'][i], i + 1)
+        if opt:
+            others.append(opt)
+        else:
+            bad.append((p, cur - prev, x['bid'][i]))
+    if len(bad) != 1 or bad[0][1] <= 0 or sum(x['bid'][i] for x in game.values()) == i + 1:
+        return ''
+    p, change, bid = bad[0]
+    if not any(sum(c) + bid == i + 1 for c in product(*others)):
+        return ''
+    off = change - (20 + 10 * bid)
+    return f"{p} made {bid} but was given {change:+d} instead of {20 + 10 * bid:+d}; later totals would be {abs(off)} too {'high' if off > 0 else 'low'}"
+
+
 def infer(game):
     """Apply corrections that are the only (or only one-cell) explanation."""
     done = []
@@ -164,12 +189,20 @@ def main():
                 if why:
                     opts = [f"{p} {f} round {j + 1}: {a} -> {b}" for (p, f, j, a, b) in candidates(game, i)]
                     few = '; '.join(opts) if 0 < len(opts) <= 6 else (f'{len(opts)} possible' if opts else 'none')
-                    questions.append(dict(game_id=g, round=i + 1, problem='; '.join(why), single_cell_fixes=few))
+                    questions.append(dict(game_id=g, round=i + 1, problem='; '.join(why), single_cell_fixes=few,
+                                          likely_scoring_slip='' if opts else likely_slip(game, i)))
         clean[g] = pd.DataFrame({'Round': range(1, len(next(iter(game.values()))['score']) + 1),
                                  **{f'{p}({f.title()})': pd.array(x[f], dtype='Int64')
                                     for p, x in game.items() for f in ('score', 'bid')}})
+        notes = {}
+        for d in fixes:
+            if d['game_id'] == g:
+                was = 'blank' if pd.isna(d['raw']) else int(d['raw'])
+                notes.setdefault(int(d['round']), []).append(
+                    f"{d['player']} {d['field']} was {was} ({d['source']}): {d['reason']}")
+        clean[g]['Notes'] = ['; '.join(notes.get(n, [])) for n in clean[g]['Round']]
     out = {CORRECTIONS: pd.DataFrame(fixes, columns=COLS),
-           QUESTIONS: pd.DataFrame(questions, columns=['game_id', 'round', 'problem', 'single_cell_fixes']),
+           QUESTIONS: pd.DataFrame(questions, columns=['game_id', 'round', 'problem', 'single_cell_fixes', 'likely_scoring_slip']),
            **{CLEAN / f'{g}.csv': d for g, d in clean.items()}}
     stale = []
     for path, d in out.items():
