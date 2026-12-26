@@ -9,5 +9,5 @@ Round,Lenni(Score),Lenni(Bid),Dad(Score),Dad(Bid),Mom(Score),Mom(Bid),Michel(Sco
 8,250,4,70,0,120,2,170,3,50,0,
 9,270,0,120,3,110,2,200,1,90,2,
 10,260,1,100,3,160,3,220,0,150,4,
-11,290,1,150,3,200,2,280,3,140,1,
-12,320,1,200,3,190,4,320,2,190,3,
+11,290,1,150,3,200,2,270,3,140,1,Michel score was 280 (scoring slip): Michel made his bid of 3 for +50 but the paper adds 60
+12,320,1,200,3,190,4,310,2,190,3,"Michel score was 320 (scoring slip): total carries the round 11 slip, so it is 10 too high"

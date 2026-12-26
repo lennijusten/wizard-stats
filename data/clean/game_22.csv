@@ -9,7 +9,7 @@ Round,Lenni(Score),Lenni(Bid),Dad(Score),Dad(Bid),Mom(Score),Mom(Bid),Nils(Score
 8,250,1,170,3,-90,2,240,1,
 9,290,2,230,4,-50,2,230,0,
 10,340,3,220,2,0,3,260,1,
-11,410,5,280,4,-10,3,290,1,
+11,410,5,280,4,-10,0,290,1,"Mom bid was 3 (scoresheet): photo shows 0, which also makes the tricks add up"
 12,450,2,270,2,40,3,350,4,
 13,480,1,320,3,100,4,330,3,
 14,540,4,310,1,90,3,310,4,

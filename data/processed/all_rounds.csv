@@ -294,7 +294,7 @@ game_4,Michel,13,4.0,130.0,-10.0,,False,False,True,True
 game_4,Michel,14,5.0,120.0,-10.0,6.0,False,True,True,True
 game_4,Michel,15,6.0,110.0,-10.0,,False,False,True,True
 game_5,R+M,1,1.0,-10.0,-10.0,0.0,False,True,True,True
-game_5,R+M,2,0.0,10.0,20.0,0.0,True,False,True,True
+game_5,R+M,2,0.0,10.0,20.0,0.0,True,True,True,True
 game_5,R+M,3,0.0,30.0,20.0,0.0,True,True,True,True
 game_5,R+M,4,1.0,60.0,30.0,1.0,True,True,True,True
 game_5,R+M,5,2.0,100.0,40.0,2.0,True,True,True,True
@@ -304,7 +304,7 @@ game_5,R+M,8,3.0,190.0,50.0,3.0,True,True,True,True
 game_5,R+M,9,0.0,210.0,20.0,0.0,True,True,True,True
 game_5,R+M,10,6.0,290.0,80.0,6.0,True,False,True,True
 game_5,Bennett,1,1.0,30.0,30.0,1.0,True,True,True,True
-game_5,Bennett,2,1.0,60.0,30.0,1.0,True,False,True,True
+game_5,Bennett,2,1.0,60.0,30.0,1.0,True,True,True,True
 game_5,Bennett,3,1.0,50.0,-10.0,0.0,False,True,True,True
 game_5,Bennett,4,1.0,40.0,-10.0,0.0,False,True,True,True
 game_5,Bennett,5,1.0,30.0,-10.0,0.0,False,True,True,True
@@ -314,7 +314,7 @@ game_5,Bennett,8,3.0,30.0,-20.0,1.0,False,True,True,True
 game_5,Bennett,9,3.0,20.0,-10.0,2.0,False,True,True,True
 game_5,Bennett,10,1.0,10.0,-10.0,,False,False,True,True
 game_5,Anders,1,0.0,20.0,20.0,0.0,True,True,True,True
-game_5,Anders,2,0.0,40.0,20.0,0.0,True,False,True,True
+game_5,Anders,2,0.0,40.0,20.0,0.0,True,True,True,True
 game_5,Anders,3,2.0,80.0,40.0,2.0,True,True,True,True
 game_5,Anders,4,1.0,110.0,30.0,1.0,True,True,True,True
 game_5,Anders,5,1.0,140.0,30.0,1.0,True,True,True,True
@@ -324,17 +324,17 @@ game_5,Anders,8,1.0,150.0,30.0,1.0,True,True,True,True
 game_5,Anders,9,2.0,140.0,-10.0,1.0,False,True,True,True
 game_5,Anders,10,3.0,120.0,-20.0,,False,False,True,True
 game_5,Maci,1,0.0,20.0,20.0,0.0,True,True,True,True
-game_5,Maci,2,1.0,-10.0,-30.0,,False,False,True,True
-game_5,Maci,3,1.0,20.0,30.0,1.0,True,True,True,True
-game_5,Maci,4,1.0,50.0,30.0,1.0,True,True,True,True
-game_5,Maci,5,1.0,80.0,30.0,1.0,True,True,True,True
-game_5,Maci,6,1.0,110.0,30.0,1.0,True,True,True,True
-game_5,Maci,7,1.0,100.0,-10.0,,False,False,True,True
-game_5,Maci,8,1.0,130.0,30.0,1.0,True,True,True,True
-game_5,Maci,9,2.0,170.0,40.0,2.0,True,True,True,True
+game_5,Maci,2,1.0,10.0,-10.0,0.0,False,True,True,True
+game_5,Maci,3,1.0,40.0,30.0,1.0,True,True,True,True
+game_5,Maci,4,1.0,70.0,30.0,1.0,True,True,True,True
+game_5,Maci,5,1.0,100.0,30.0,1.0,True,True,True,True
+game_5,Maci,6,1.0,130.0,30.0,1.0,True,True,True,True
+game_5,Maci,7,1.0,120.0,-10.0,,False,False,True,True
+game_5,Maci,8,1.0,150.0,30.0,1.0,True,True,True,True
+game_5,Maci,9,2.0,190.0,40.0,2.0,True,True,True,True
 game_5,Maci,10,1.0,,,,,False,True,True
 game_5,Vin,1,0.0,20.0,20.0,0.0,True,True,True,True
-game_5,Vin,2,1.0,50.0,30.0,1.0,True,False,True,True
+game_5,Vin,2,1.0,50.0,30.0,1.0,True,True,True,True
 game_5,Vin,3,0.0,70.0,20.0,0.0,True,True,True,True
 game_5,Vin,4,2.0,60.0,-10.0,1.0,False,True,True,True
 game_5,Vin,5,0.0,80.0,20.0,0.0,True,True,True,True
@@ -344,7 +344,7 @@ game_5,Vin,8,2.0,50.0,-10.0,1.0,False,True,True,True
 game_5,Vin,9,3.0,100.0,50.0,3.0,True,True,True,True
 game_5,Vin,10,3.0,,,,,False,True,True
 game_5,Michel,1,0.0,20.0,20.0,0.0,True,True,True,True
-game_5,Michel,2,0.0,40.0,20.0,0.0,True,False,True,True
+game_5,Michel,2,0.0,40.0,20.0,0.0,True,True,True,True
 game_5,Michel,3,0.0,60.0,20.0,0.0,True,True,True,True
 game_5,Michel,4,0.0,80.0,20.0,0.0,True,True,True,True
 game_5,Michel,5,2.0,70.0,-10.0,1.0,False,True,True,True
@@ -1307,7 +1307,7 @@ game_22,Lenni,7,3.0,220.0,50.0,3.0,True,True,True,True
 game_22,Lenni,8,1.0,250.0,30.0,1.0,True,True,True,True
 game_22,Lenni,9,2.0,290.0,40.0,2.0,True,True,True,True
 game_22,Lenni,10,3.0,340.0,50.0,3.0,True,True,True,True
-game_22,Lenni,11,5.0,410.0,70.0,5.0,True,False,True,True
+game_22,Lenni,11,5.0,410.0,70.0,5.0,True,True,True,True
 game_22,Lenni,12,2.0,450.0,40.0,2.0,True,True,True,True
 game_22,Lenni,13,1.0,480.0,30.0,1.0,True,True,True,True
 game_22,Lenni,14,4.0,540.0,60.0,4.0,True,False,True,True
@@ -1322,7 +1322,7 @@ game_22,Dad,7,1.0,120.0,30.0,1.0,True,True,True,True
 game_22,Dad,8,3.0,170.0,50.0,3.0,True,True,True,True
 game_22,Dad,9,4.0,230.0,60.0,4.0,True,True,True,True
 game_22,Dad,10,2.0,220.0,-10.0,3.0,False,True,True,True
-game_22,Dad,11,4.0,280.0,60.0,4.0,True,False,True,True
+game_22,Dad,11,4.0,280.0,60.0,4.0,True,True,True,True
 game_22,Dad,12,2.0,270.0,-10.0,3.0,False,True,True,True
 game_22,Dad,13,3.0,320.0,50.0,3.0,True,True,True,True
 game_22,Dad,14,1.0,310.0,-10.0,,False,False,True,True
@@ -1337,7 +1337,7 @@ game_22,Mom,7,2.0,-80.0,-10.0,3.0,False,True,True,True
 game_22,Mom,8,2.0,-90.0,-10.0,3.0,False,True,True,True
 game_22,Mom,9,2.0,-50.0,40.0,2.0,True,True,True,True
 game_22,Mom,10,3.0,0.0,50.0,3.0,True,True,True,True
-game_22,Mom,11,3.0,-10.0,-10.0,,False,False,True,True
+game_22,Mom,11,0.0,-10.0,-10.0,1.0,False,True,True,True
 game_22,Mom,12,3.0,40.0,50.0,3.0,True,True,True,True
 game_22,Mom,13,4.0,100.0,60.0,4.0,True,True,True,True
 game_22,Mom,14,3.0,90.0,-10.0,,False,False,True,True
@@ -1352,7 +1352,7 @@ game_22,Nils,7,0.0,210.0,20.0,0.0,True,True,True,True
 game_22,Nils,8,1.0,240.0,30.0,1.0,True,True,True,True
 game_22,Nils,9,0.0,230.0,-10.0,1.0,False,True,True,True
 game_22,Nils,10,1.0,260.0,30.0,1.0,True,True,True,True
-game_22,Nils,11,1.0,290.0,30.0,1.0,True,False,True,True
+game_22,Nils,11,1.0,290.0,30.0,1.0,True,True,True,True
 game_22,Nils,12,4.0,350.0,60.0,4.0,True,True,True,True
 game_22,Nils,13,3.0,330.0,-20.0,5.0,False,True,True,True
 game_22,Nils,14,4.0,310.0,-20.0,6.0,False,False,True,True
@@ -1367,7 +1367,7 @@ game_23,Lenni,7,2.0,190.0,40.0,2.0,True,False,True,True
 game_23,Lenni,8,4.0,250.0,60.0,4.0,True,True,True,True
 game_23,Lenni,9,0.0,270.0,20.0,0.0,True,True,True,True
 game_23,Lenni,10,1.0,260.0,-10.0,2.0,False,True,True,True
-game_23,Lenni,11,1.0,290.0,30.0,1.0,True,False,True,True
+game_23,Lenni,11,1.0,290.0,30.0,1.0,True,True,True,True
 game_23,Lenni,12,1.0,320.0,30.0,1.0,True,True,True,True
 game_23,Dad,1,1.0,-10.0,-10.0,0.0,False,True,True,True
 game_23,Dad,2,1.0,20.0,30.0,1.0,True,True,True,True
@@ -1379,7 +1379,7 @@ game_23,Dad,7,0.0,50.0,20.0,0.0,True,False,True,True
 game_23,Dad,8,0.0,70.0,20.0,0.0,True,True,True,True
 game_23,Dad,9,3.0,120.0,50.0,3.0,True,True,True,True
 game_23,Dad,10,3.0,100.0,-20.0,1.0,False,True,True,True
-game_23,Dad,11,3.0,150.0,50.0,3.0,True,False,True,True
+game_23,Dad,11,3.0,150.0,50.0,3.0,True,True,True,True
 game_23,Dad,12,3.0,200.0,50.0,3.0,True,True,True,True
 game_23,Mom,1,1.0,30.0,30.0,1.0,True,True,True,True
 game_23,Mom,2,0.0,50.0,20.0,0.0,True,True,True,True
@@ -1391,7 +1391,7 @@ game_23,Mom,7,1.0,80.0,-10.0,,False,False,True,True
 game_23,Mom,8,2.0,120.0,40.0,2.0,True,True,True,True
 game_23,Mom,9,2.0,110.0,-10.0,3.0,False,True,True,True
 game_23,Mom,10,3.0,160.0,50.0,3.0,True,True,True,True
-game_23,Mom,11,2.0,200.0,40.0,2.0,True,False,True,True
+game_23,Mom,11,2.0,200.0,40.0,2.0,True,True,True,True
 game_23,Mom,12,4.0,190.0,-10.0,3.0,False,True,True,True
 game_23,Michel,1,0.0,20.0,20.0,0.0,True,True,True,True
 game_23,Michel,2,0.0,40.0,20.0,0.0,True,True,True,True
@@ -1403,8 +1403,8 @@ game_23,Michel,7,0.0,180.0,-10.0,1.0,False,False,True,True
 game_23,Michel,8,3.0,170.0,-10.0,2.0,False,True,True,True
 game_23,Michel,9,1.0,200.0,30.0,1.0,True,True,True,True
 game_23,Michel,10,0.0,220.0,20.0,0.0,True,True,True,True
-game_23,Michel,11,3.0,280.0,60.0,,,False,True,True
-game_23,Michel,12,2.0,320.0,40.0,2.0,True,True,True,True
+game_23,Michel,11,3.0,270.0,50.0,3.0,True,True,True,True
+game_23,Michel,12,2.0,310.0,40.0,2.0,True,True,True,True
 game_23,Nils,1,0.0,20.0,20.0,0.0,True,True,True,True
 game_23,Nils,2,0.0,10.0,-10.0,1.0,False,True,True,True
 game_23,Nils,3,1.0,0.0,-10.0,0.0,False,True,True,True
@@ -1415,7 +1415,7 @@ game_23,Nils,7,3.0,30.0,-10.0,,False,False,True,True
 game_23,Nils,8,0.0,50.0,20.0,0.0,True,True,True,True
 game_23,Nils,9,2.0,90.0,40.0,2.0,True,True,True,True
 game_23,Nils,10,4.0,150.0,60.0,4.0,True,True,True,True
-game_23,Nils,11,1.0,140.0,-10.0,,False,False,True,True
+game_23,Nils,11,1.0,140.0,-10.0,2.0,False,True,True,True
 game_23,Nils,12,3.0,190.0,50.0,3.0,True,True,True,True
 game_24,Lenni,1,1.0,30.0,30.0,1.0,True,True,True,False
 game_24,Lenni,2,0.0,10.0,-20.0,,False,False,True,False
@@ -1542,3 +1542,31 @@ game_26,Michel,9,1.0,100.0,30.0,1.0,True,True,True,False
 game_26,Michel,10,2.0,90.0,-10.0,,False,False,True,False
 game_26,Michel,11,2.0,130.0,40.0,2.0,True,True,True,False
 game_26,Michel,12,3.0,180.0,50.0,3.0,True,True,True,False
+game_27,Lenni,1,1.0,-10.0,-10.0,0.0,False,True,True,False
+game_27,Lenni,2,0.0,10.0,20.0,0.0,True,True,True,False
+game_27,Lenni,3,0.0,30.0,20.0,0.0,True,True,True,False
+game_27,Lenni,4,1.0,60.0,30.0,1.0,True,True,True,False
+game_27,Lenni,5,3.0,110.0,50.0,3.0,True,True,True,False
+game_27,Lenni,6,1.0,140.0,30.0,1.0,True,True,True,False
+game_27,Lenni,7,2.0,130.0,-10.0,1.0,False,True,True,False
+game_27,Alex K,1,0.0,20.0,20.0,0.0,True,True,True,False
+game_27,Alex K,2,1.0,50.0,30.0,1.0,True,True,True,False
+game_27,Alex K,3,1.0,40.0,-10.0,2.0,False,True,True,False
+game_27,Alex K,4,1.0,20.0,-20.0,3.0,False,True,True,False
+game_27,Alex K,5,0.0,40.0,20.0,0.0,True,True,True,False
+game_27,Alex K,6,3.0,20.0,-20.0,1.0,False,True,True,False
+game_27,Alex K,7,2.0,60.0,40.0,2.0,True,True,True,False
+game_27,Alex N,1,1.0,30.0,30.0,1.0,True,True,True,False
+game_27,Alex N,2,0.0,20.0,-10.0,1.0,False,True,True,False
+game_27,Alex N,3,0.0,10.0,-10.0,1.0,False,True,True,False
+game_27,Alex N,4,0.0,30.0,20.0,0.0,True,True,True,False
+game_27,Alex N,5,1.0,60.0,30.0,1.0,True,True,True,False
+game_27,Alex N,6,2.0,100.0,40.0,2.0,True,True,True,False
+game_27,Alex N,7,2.0,140.0,40.0,2.0,True,True,True,False
+game_27,Simon,1,1.0,-10.0,-10.0,0.0,False,True,True,False
+game_27,Simon,2,0.0,10.0,20.0,0.0,True,True,True,False
+game_27,Simon,3,0.0,30.0,20.0,0.0,True,True,True,False
+game_27,Simon,4,1.0,20.0,-10.0,0.0,False,True,True,False
+game_27,Simon,5,2.0,10.0,-10.0,1.0,False,True,True,False
+game_27,Simon,6,3.0,0.0,-10.0,2.0,False,True,True,False
+game_27,Simon,7,3.0,-10.0,-10.0,2.0,False,True,True,False

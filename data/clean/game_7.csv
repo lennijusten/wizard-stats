@@ -1,6 +1,6 @@
 Round,Nils(Score),Nils(Bid),Lenni(Score),Lenni(Bid),Mom(Score),Mom(Bid),Dad(Score),Dad(Bid),Michel(Score),Michel(Bid),Notes
-1,20,0,20,0,20,0,-10,0,20,0,Dad bid was 6 (inferred): only single-cell change that fixes the round (Dad: -10 is impossible with a bid of 6)
-2,50,1,40,0,40,0,10,0,10,0,Dad score was 30 (inferred): one change that fixes rounds 2 and 3 (Dad: +40 is impossible with a bid of 0)
+1,20,0,20,0,20,0,-10,0,20,0,Dad bid was 6 (scoresheet): photo shows 0
+2,50,1,40,0,40,0,10,0,10,0,Dad score was 30 (scoresheet): photo shows a 3 overwritten with a 1
 3,40,2,60,0,60,0,30,0,30,0,
 4,30,0,80,0,80,0,70,2,60,1,
 5,50,0,110,1,110,1,60,2,100,2,

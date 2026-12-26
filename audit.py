@@ -189,7 +189,8 @@ def main():
                 if why:
                     opts = [f"{p} {f} round {j + 1}: {a} -> {b}" for (p, f, j, a, b) in candidates(game, i)]
                     few = '; '.join(opts) if 0 < len(opts) <= 6 else (f'{len(opts)} possible' if opts else 'none')
-                    questions.append(dict(game_id=g, round=i + 1, problem='; '.join(why), single_cell_fixes=few,
+                    checked = pd.notna(games.loc[g, 'photo'])
+                    questions.append(dict(game_id=g, round=i + 1, photo_checked='yes' if checked else 'no', problem='; '.join(why), single_cell_fixes=few,
                                           likely_scoring_slip='' if opts else likely_slip(game, i)))
         clean[g] = pd.DataFrame({'Round': range(1, len(next(iter(game.values()))['score']) + 1),
                                  **{f'{p}({f.title()})': pd.array(x[f], dtype='Int64')
@@ -202,7 +203,7 @@ def main():
                     f"{d['player']} {d['field']} was {was} ({d['source']}): {d['reason']}")
         clean[g]['Notes'] = ['; '.join(notes.get(n, [])) for n in clean[g]['Round']]
     out = {CORRECTIONS: pd.DataFrame(fixes, columns=COLS),
-           QUESTIONS: pd.DataFrame(questions, columns=['game_id', 'round', 'problem', 'single_cell_fixes', 'likely_scoring_slip']),
+           QUESTIONS: pd.DataFrame(questions, columns=['game_id', 'round', 'photo_checked', 'problem', 'single_cell_fixes', 'likely_scoring_slip']),
            **{CLEAN / f'{g}.csv': d for g, d in clean.items()}}
     stale = []
     for path, d in out.items():

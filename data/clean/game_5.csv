@@ -1,11 +1,11 @@
 Round,R+M(Score),R+M(Bid),Bennett(Score),Bennett(Bid),Anders(Score),Anders(Bid),Maci(Score),Maci(Bid),Vin(Score),Vin(Bid),Michel(Score),Michel(Bid),Notes
 1,-10,1,30,1,20,0,20,0,20,0,20,0,
-2,10,0,60,1,40,0,-10,1,50,1,40,0,
-3,30,0,50,1,80,2,20,1,70,0,60,0,
-4,60,1,40,1,110,1,50,1,60,2,80,0,
-5,100,2,30,1,140,1,80,1,80,0,70,2,
-6,120,0,70,2,130,1,110,1,70,2,110,2,
-7,140,0,50,3,120,1,100,1,60,2,160,3,
-8,190,3,30,3,150,1,130,1,50,2,150,2,
-9,210,0,20,3,140,2,170,2,100,3,180,1,
+2,10,0,60,1,40,0,10,1,50,1,40,0,"Maci score was -10 (scoring slip): Maci missed her bid of 1 by one trick, so 20 should drop to 10, but the paper says -10"
+3,30,0,50,1,80,2,40,1,70,0,60,0,"Maci score was 20 (scoring slip): total carries the round 2 slip, so it is 20 too low"
+4,60,1,40,1,110,1,70,1,60,2,80,0,"Maci score was 50 (scoring slip): total carries the round 2 slip, so it is 20 too low"
+5,100,2,30,1,140,1,100,1,80,0,70,2,"Maci score was 80 (scoring slip): total carries the round 2 slip, so it is 20 too low"
+6,120,0,70,2,130,1,130,1,70,2,110,2,"Maci score was 110 (scoring slip): total carries the round 2 slip, so it is 20 too low"
+7,140,0,50,3,120,1,120,1,60,2,160,3,"Maci score was 100 (scoring slip): total carries the round 2 slip, so it is 20 too low"
+8,190,3,30,3,150,1,150,1,50,2,150,2,"Maci score was 130 (scoring slip): total carries the round 2 slip, so it is 20 too low"
+9,210,0,20,3,140,2,190,2,100,3,180,1,"Maci score was 170 (scoring slip): total carries the round 2 slip, so it is 20 too low"
 10,290,6,10,1,120,3,,1,,3,200,0,

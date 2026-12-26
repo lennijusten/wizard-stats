@@ -4,13 +4,24 @@ game_0,11,Dad,score,130,180,inferred,one change that fixes rounds 11 and 12 (Dad
 game_2,8,Dad,bid,2,3,inferred,"only single-cell change that fixes the round (Dad: +50 is impossible with a bid of 2; bids add up to 8, which the house rule forbids)"
 game_2,10,Lenni,score,90,190,inferred,one change that fixes rounds 10 and 11 (tricks cannot add up to 10)
 game_3,6,Lenni,score,160,100,inferred,only single-cell change that fixes the round (Lenni: +50 is impossible with a bid of 2)
-game_7,1,Dad,bid,6,0,inferred,only single-cell change that fixes the round (Dad: -10 is impossible with a bid of 6)
-game_7,2,Dad,score,30,10,inferred,one change that fixes rounds 2 and 3 (Dad: +40 is impossible with a bid of 0)
+game_5,2,Maci,score,-10,10,scoring slip,"Maci missed her bid of 1 by one trick, so 20 should drop to 10, but the paper says -10"
+game_5,3,Maci,score,20,40,scoring slip,"total carries the round 2 slip, so it is 20 too low"
+game_5,4,Maci,score,50,70,scoring slip,"total carries the round 2 slip, so it is 20 too low"
+game_5,5,Maci,score,80,100,scoring slip,"total carries the round 2 slip, so it is 20 too low"
+game_5,6,Maci,score,110,130,scoring slip,"total carries the round 2 slip, so it is 20 too low"
+game_5,7,Maci,score,100,120,scoring slip,"total carries the round 2 slip, so it is 20 too low"
+game_5,8,Maci,score,130,150,scoring slip,"total carries the round 2 slip, so it is 20 too low"
+game_5,9,Maci,score,170,190,scoring slip,"total carries the round 2 slip, so it is 20 too low"
+game_7,1,Dad,bid,6,0,scoresheet,photo shows 0
+game_7,2,Dad,score,30,10,scoresheet,photo shows a 3 overwritten with a 1
 game_8,10,Lenni,score,90,190,inferred,one change that fixes rounds 10 and 11 (tricks cannot add up to 10)
 game_9,8,Michel,bid,0,1,inferred,"only single-cell change that fixes the round (tricks cannot add up to 8; bids add up to 8, which the house rule forbids)"
 game_9,11,Nils,score,200,280,inferred,one change that fixes rounds 11 and 12 (tricks cannot add up to 11)
 game_10,2,Lenni,bid,1,0,inferred,only single-cell change that fixes the round (tricks cannot add up to 2)
 game_20,10,Mom,score,200,190,inferred,only single-cell change that fixes the round (Mom: +30 is impossible with a bid of 0)
+game_22,11,Mom,bid,3,0,scoresheet,"photo shows 0, which also makes the tricks add up"
+game_23,11,Michel,score,280,270,scoring slip,Michel made his bid of 3 for +50 but the paper adds 60
+game_23,12,Michel,score,320,310,scoring slip,"total carries the round 11 slip, so it is 10 too high"
 game_24,5,Lenni,score,-10,0,inferred,one change that fixes rounds 5 and 6 (tricks cannot add up to 5)
 game_26,6,Dad,score,20,30,scoring slip,Dad made his bid of 1 for +30 but the paper adds 20
 game_26,7,Dad,score,10,20,scoring slip,"total carries the round 6 slip, so it is 10 too low"

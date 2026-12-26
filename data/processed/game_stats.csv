@@ -22,7 +22,8 @@ game_19,"Mom, Michel, Lenni, Dad, Nils",5,12,True,True,Lenni,220.0,78,0.51724137
 game_20,"Nils, Dad, Mom, Alex, Lenni, Leanne",6,10,True,True,Lenni,260.0,55,0.6666666666666666
 game_21,"Michel, Lenni, Alex, Mom, Nils, Dad",6,10,True,True,Lenni & Nils,220.0,55,0.7666666666666667
 game_22,"Lenni, Dad, Mom, Nils",4,15,True,True,Lenni,530.0,120,0.6833333333333333
-game_23,"Lenni, Dad, Mom, Michel, Nils",5,12,True,True,Lenni & Michel,320.0,78,0.711864406779661
+game_23,"Lenni, Dad, Mom, Michel, Nils",5,12,True,True,Lenni,320.0,78,0.7166666666666667
 game_24,"Lenni, Mom, Dad",3,13,False,True,Dad,310.0,91,0.5
 game_25,"Nils, Mom, Dad, Michel, Lenni",5,10,False,True,Dad,230.0,55,0.68
 game_26,"Mom, Dad, Michel",3,12,False,True,Michel,180.0,78,0.4166666666666667
+game_27,"Lenni, Alex K, Alex N, Simon",4,7,False,True,Alex N,140.0,28,0.5714285714285714

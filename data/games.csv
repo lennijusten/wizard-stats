@@ -3,10 +3,10 @@ game_0,,4,15,15,yes,yes,,"Wizard Games folder: Dad, Nils, Lenni, Mom",
 game_1,,4,15,15,yes,yes,,"Wizard Games folder: Michel, Lenni, Nils, Dad",
 game_2,,3,18,20,no,yes,,"Wizard Games folder: Lenni, Mom, Dad",Sheet stops 2 rounds early
 game_3,,5,12,12,yes,yes,,"Wizard Games folder: Nils, Lenni, Mom, Michel, Dad",
-game_4,,4,15,15,yes,yes,,"Wizard Games folder: Lenni, Dad, Mom, Michel",
-game_5,,6,10,10,yes,yes,,"Wizard Games folder: R+M, Bennett, Anders, Maci, Vin, and Michel",R+M played as a pair. Final scores missing for Maci and Vin
+game_4,,4,15,15,yes,yes,data/scoresheets/game_4.jpg,"Wizard Games folder: Lenni, Dad, Mom, Michel","Checked against the photo. Rounds 5, 12 and 13 do not add up on the paper either, so they cannot be fixed"
+game_5,,6,10,10,yes,yes,data/scoresheets/game_5.jpg,"Wizard Games folder: R+M, Bennett, Anders, Maci, Vin, and Michel","Checked against the photo. R+M played as a pair. Final scores for Maci and Vin were never written down. Round 2 slip for Maci corrected. The sheet has ""+80"" next to Bennett's scores in rounds 9 and 10, meaning unknown, not counted"
 game_6,,4,11,15,no,no,,"Wizard Games folder: Nils, Manfred, Ralph, and Lenni","Sheet stops 4 rounds early. Not one -10 in the game and most rounds break the rules, so the round data looks invented by the AI that read the photo"
-game_7,,5,12,12,yes,yes,,"Wizard Games folder: Nils, Lenni, Mom, Manfred, Michel",
+game_7,,5,12,12,yes,yes,data/scoresheets/game_7.jpg,"Wizard Games folder: Nils, Lenni, Mom, Manfred, Michel",Checked against the photo
 game_8,,3,20,20,yes,yes,,"Wizard Games folder: Lenn, Mom, Dad",
 game_9,,5,12,12,yes,yes,,"Wizard Games folder: Dagmar, Manfred, Nils, Michel, Lenni",
 game_10,,4,15,15,yes,yes,,"Wizard Games folder: Lenni, Dad, Mom, Nils",
@@ -21,8 +21,9 @@ game_18,,3,20,20,yes,yes,,"Wizard Games folder: Dagmar, Manfred, Michel",
 game_19,,5,12,12,yes,yes,,"Wizard Games folder: Mom, Michel, Lenni, Dad, Nils",
 game_20,,6,10,10,yes,yes,,"Wizard Games folder: Nils, Dad, Mom, Alex, Lenni, Leanne",
 game_21,2026-12-25,6,10,10,yes,yes,data/scoresheets/game_21.jpg,Photo,Read from the photo; every round passes the audit
-game_22,,4,15,15,yes,yes,,"Wizard Games folder: Lenni, Dad, Mom, Nils",Not in the repo before December 2026
-game_23,,5,12,12,yes,yes,,"Wizard Games folder: Lenni, Dad, Mom, Michel, Nils",Not in the repo before December 2026
+game_22,,4,15,15,yes,yes,data/scoresheets/game_22.jpg,"Wizard Games folder: Lenni, Dad, Mom, Nils",Checked against the photo. Not in the repo before December 2026
+game_23,,5,12,12,yes,yes,data/scoresheets/game_23.jpg,"Wizard Games folder: Lenni, Dad, Mom, Michel, Nils","Checked against the photo. The paper shows Lenni and Michel tied at 320, but round 11 gave Michel 60 for a made bid of 3 instead of 50. Corrected, he ends on 310 and Lenni wins alone. Not in the repo before December 2026"
 game_24,,3,13,20,no,yes,,"Wizard Games folder: Lenni, Dagmar, Manfred",Sheet stops 7 rounds early. Not in the repo before December 2026
 game_25,,5,10,12,no,yes,data/scoresheets/game_25.jpg,Photo,Sheet stops 2 rounds early. Read from the photo; every round passes the audit
 game_26,,3,12,20,no,yes,data/scoresheets/game_26.jpg,Photo,"Sheet stops 8 rounds early. Read from the photo. Round 6: Dad made his bid of 1 but the paper adds 20 instead of 30, so his totals are corrected by +10 from there (paper says 70 at the end, corrected 80)"
+game_27,,4,7,15,no,yes,data/scoresheets/game_27.jpg,Photo,Sheet stops 8 rounds early. Read from the photo; every round passes the audit. Alex K and Alex N are different people from Alex
