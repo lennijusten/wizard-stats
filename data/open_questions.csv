@@ -34,3 +34,4 @@ game_19,9,"tricks cannot add up to 9; bids add up to 9, which the house rule for
 game_22,11,tricks cannot add up to 11,Mom bid round 11: 3 -> 0; Mom bid round 11: 3 -> 2
 game_23,11,Michel: +60 is impossible with a bid of 3,none
 game_24,2,Dad: +30 is impossible with a bid of 0,none
+game_26,6,Dad: +20 is impossible with a bid of 1,none

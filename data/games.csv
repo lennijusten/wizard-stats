@@ -24,3 +24,5 @@ game_21,2026-12-25,6,10,10,yes,yes,data/scoresheets/game_21.jpg,Photo,Read from 
 game_22,,4,15,15,yes,yes,,"Wizard Games folder: Lenni, Dad, Mom, Nils",Not in the repo before December 2026
 game_23,,5,12,12,yes,yes,,"Wizard Games folder: Lenni, Dad, Mom, Michel, Nils",Not in the repo before December 2026
 game_24,,3,13,20,no,yes,,"Wizard Games folder: Lenni, Dagmar, Manfred",Sheet stops 7 rounds early. Not in the repo before December 2026
+game_25,,5,10,12,no,yes,data/scoresheets/game_25.jpg,Photo,Sheet stops 2 rounds early. Read from the photo; every round passes the audit
+game_26,,3,12,20,no,yes,data/scoresheets/game_26.jpg,Photo,"Sheet stops 8 rounds early. Read from the photo. Round 6: Dad made his bid of 1 but the paper adds 20 instead of 30, so this is a scoring slip, not a misreading"
