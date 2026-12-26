@@ -415,7 +415,7 @@ def plot_bid_error_distribution(data, ax, certain_only=True):
     ax.set_ylabel('')
     title = 'Bid Accuracy Distribution by Player\n(>2 games, certain data only)' if certain_only else 'Bid Accuracy Distribution by Player\n(>2 games)'
     ax.set_title(title)
-    ax.legend(title='Result', loc='lower right', fontsize=8)
+    ax.legend(title='Result', loc='upper left', bbox_to_anchor=(1.01, 1), frameon=False)
     ax.set_xlim(0, 100)
 
     # Add percentage labels
